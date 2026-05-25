@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Câmeras</title>
+</head>
+
+<body style="background:#0f172a;color:white;font-family:Arial;padding:30px;">
+
+<h1>Câmeras</h1>
+
+<a href="/dashboard" style="color:#38bdf8;">Voltar</a>
+
+<br><br>
+
+<form method="POST" action="/add_camera">
+
+    <input name="nome" placeholder="Nome">
+    <input name="ip" placeholder="IP">
+
+    <button type="submit">Adicionar</button>
+
+</form>
+
+<br>
+
+{% for c in cameras %}
+
+<div style="background:#1e293b;padding:10px;margin:10px;border-radius:8px;">
+
+    <strong>{{ c.nome }}</strong><br>
+    {{ c.ip }} - {{ c.status }}
+
+    <br>
+    <a href="/delete_camera/{{ c.id }}" style="color:red;">Excluir</a>
+
+</div>
+
+{% endfor %}
+
+</body>
+
+</html>

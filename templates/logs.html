@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Logs - SentinelX</title>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial;
+            padding:30px;
+        }
+
+        .log{
+
+            background:#1e293b;
+
+            padding:15px;
+
+            margin-top:10px;
+
+            border-radius:10px;
+        }
+
+        a{
+            color:#38bdf8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Logs do Sistema</h1>
+
+<a href="/dashboard">
+    Dashboard
+</a>
+
+<br><br>
+
+{% for log in logs %}
+
+<div class="log">
+
+    <strong>{{ log.camera }}</strong>
+
+    <br>
+
+    Status:
+    {{ log.status }}
+
+    <br>
+
+    {{ log.created_at }}
+
+</div>
+
+{% endfor %}
+
+</body>
+
+</html>
